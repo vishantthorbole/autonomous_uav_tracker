@@ -4,6 +4,15 @@ project(autonomous_uav_tracker LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+find_package(OpenCV REQUIRED)
+find_package(Threads REQUIRED)
+
 add_executable(test_pid src/pid_controller.cpp tests/test_pid.cpp)
 target_include_directories(test_pid PRIVATE include)
 target_compile_options(test_pid PRIVATE -Wall -Wextra -Werror)
+
+add_executable(test_vision src/vision_tracker.cpp tests/test_vision.cpp)
+target_include_directories(test_vision PRIVATE include)
+target_include_directories(test_vision SYSTEM PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(test_vision PRIVATE ${OpenCV_LIBS} Threads::Threads)
+target_compile_options(test_vision PRIVATE -Wall -Wextra -Werror)
