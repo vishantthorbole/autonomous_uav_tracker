@@ -26,3 +26,17 @@ target_link_libraries(flight_controller PUBLIC MAVSDK::mavsdk)
 add_executable(test_flight tests/test_flight.cpp)
 target_compile_options(test_flight PRIVATE -Wall -Wextra -Werror)
 target_link_libraries(test_flight PRIVATE flight_controller)
+add_library(tracker_controller
+    src/tracker_controller.cpp
+    src/pid_controller.cpp
+)
+target_include_directories(tracker_controller PUBLIC include ${OpenCV_INCLUDE_DIRS})
+target_compile_options(tracker_controller PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(tracker_controller PUBLIC flight_controller ${OpenCV_LIBS})
+
+add_executable(test_tracker tests/test_tracker.cpp)
+target_compile_options(test_tracker PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(test_tracker PRIVATE tracker_controller)
+add_executable(uav_tracker src/main.cpp)
+target_compile_options(uav_tracker PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(uav_tracker PRIVATE tracker_controller)
