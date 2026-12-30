@@ -16,3 +16,13 @@ target_include_directories(test_vision PRIVATE include)
 target_include_directories(test_vision SYSTEM PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(test_vision PRIVATE ${OpenCV_LIBS} Threads::Threads)
 target_compile_options(test_vision PRIVATE -Wall -Wextra -Werror)
+find_package(MAVSDK REQUIRED)
+
+add_library(flight_controller src/flight_controller.cpp)
+target_include_directories(flight_controller PUBLIC include)
+target_compile_options(flight_controller PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(flight_controller PUBLIC MAVSDK::mavsdk)
+
+add_executable(test_flight tests/test_flight.cpp)
+target_compile_options(test_flight PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(test_flight PRIVATE flight_controller)
